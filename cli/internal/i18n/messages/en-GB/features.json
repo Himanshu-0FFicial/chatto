@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Feature catalog",
       "description": "Check feature maturity."
+    },
+    "applicationStorage": {
+      "name": "Application storage",
+      "description": "Store small JSON documents in a bot account."
     }
   }
 }

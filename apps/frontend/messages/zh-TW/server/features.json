@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "功能目錄",
       "description": "查看功能成熟度。"
+    },
+    "applicationStorage": {
+      "name": "應用程式儲存空間",
+      "description": "在機器人帳號中儲存小型 JSON 文件。"
     }
   }
 }

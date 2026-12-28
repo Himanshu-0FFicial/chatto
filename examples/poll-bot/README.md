@@ -2,7 +2,7 @@
 
 This example uses the public `@chatto/client` API and one realtime connection.
 It needs no AI service, callback server or frontend changes. Only the bot uses
-SQLite. Chatto keeps the latest shared and personal views.
+server storage. Chatto keeps the latest shared and personal views.
 
 ## Run
 
@@ -14,13 +14,12 @@ SQLite. Chatto keeps the latest shared and personal views.
    room. Use `room.list` and `room.join` if needed to find and join the room.
    Voters need membership and read access. They need no GenUI grant.
 3. Put these settings in `examples/poll-bot/.env`. Protect the file and
-   the database directory. The configured server receives the bot host's
+   any optional database directory. The configured server receives the bot host's
    IP address, key and requests.
 
 ```dotenv
 POLL_BOT_URL=https://chat.example
 POLL_BOT_API_KEY=replace-with-the-bot-key
-POLL_BOT_DB=polls.sqlite
 ```
 
 From the repository root with the repository's mise tools installed, run
@@ -30,8 +29,7 @@ mise x -- pnpm install --frozen-lockfile
 mise x -- pnpm --filter @chatto/example-poll-bot start
 ```
 
-Wait for `Poll Bot ready`. Use one process and one persistent database per
-server and bot. The default database is `polls.sqlite` in the example directory.
+Wait for `Poll Bot ready`. Use one process per server and bot. By default, poll data lives in the bot account on the server. Grant `storage.use` to the bot within its human owner's permissions. The server must advertise `applicationStorage` support. Set `POLL_BOT_DB=polls.sqlite` to use a separate local SQLite file instead. Existing local data is not migrated automatically.
 
 ## Try it with two people
 
@@ -49,7 +47,7 @@ server and bot. The default database is `polls.sqlite` in the example directory.
    to current results. Choosing Burgers replaces her vote for Pizza. No
    click posts a new message.
 5. Reload both clients. Stop the bot. Results stay visible, but a click can
-   time out without confirmation. Restart with the same database. Check
+   time out without confirmation. Restart with the same bot account and storage mode. Check
    that a new vote change preserves both votes. Delete the reply as a
    moderator and check that both sets of controls disappear.
 
@@ -59,28 +57,20 @@ stops accepting new voters at 24 to bound the size of each update. Existing
 voters can still change their votes.
 
 If a voter leaves or deletes their account, their vote still counts.
-Their user ID and choice stay in SQLite until the poll or database is removed.
+Their user ID and choice stay in the poll document until the poll is removed. Older server versions of a document remain encrypted in history until the bot account is erased.
 The bot normally publishes all results together. When Chatto denies a
 batch, the bot splits it to skip inaccessible recipients. Remaining voters
 can then see updates at slightly different times.
 
 ## Storage and recovery
 
-The client keeps unsent text in memory. A page reload drops it. SQLite keeps
-the setup message, requester and option count so a restart can restore the
-form. The bot knows how each person voted. SQLite stores the question,
-choices, user IDs, selections, editing state and opaque IDs for duplicate
-detection in plain text. The bot deletes its poll when it receives a retraction
-or UI removal. A missing snapshot ends the poll, even after a restart. If it misses that event, local data can remain.
-Remove the database when you retire the demo.
+The default store keeps one server document per poll, including its setup, votes, editing state and handled interaction IDs. Local SQLite holds only the working copy in memory. The bot saves each changed document with its last revision before publishing views. A restart loads the server documents and rebuilds the views. A failed or uncertain save stops later saves until restart; the bot never overwrites a newer revision blindly.
 
-Chatto sends clicks over realtime without a permanent callback history.
-A lost click cannot be recovered from Chatto. The bot commits each received
-vote and interaction ID together before publishing the new views. After a
-failed write, it rebuilds all views on restart or the next interaction.
-It never infers votes from a displayed tally. If the database is lost or
-the bot stops between posting and saving a new poll, remove that poll and
-start another. A missing local poll ignores clicks.
+The bot knows how each person voted. Server encryption is not end-to-end encryption. Operators with the required encryption keys can read the documents. Each poll must fit within the server's 16 KiB document limit, and all polls share the bot's live, daily and lifetime history allowances. A quota error requires operator review or removal of live polls as applicable. Removing a poll does not refund history allowance. See [FDR-076](../../docs/fdr/FDR-076-application-storage.md).
+
+Chatto sends clicks over realtime without a permanent callback history. A lost click cannot be recovered. The bot saves each received vote and interaction ID together before publishing the new views. It never infers votes from a displayed tally. If the bot stops between posting and saving a new poll, remove that poll and start another. A missing stored poll ignores clicks.
+
+The bot deletes its poll document when it receives a retraction or UI removal. If it misses that event, retained data can remain. Deleting the bot account removes access to all versions and schedules destruction of its encryption keys under the account-erasure policy. Retire any optional local database separately.
 
 ## Verify
 

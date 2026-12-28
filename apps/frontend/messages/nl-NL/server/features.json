@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Functiecatalogus",
       "description": "De ontwikkelingsfase van functies bekijken."
+    },
+    "applicationStorage": {
+      "name": "Applicatieopslag",
+      "description": "Kleine JSON-documenten opslaan in een botaccount."
     }
   }
 }

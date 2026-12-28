@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Katalog funkcí",
       "description": "Zjistit stav vývoje funkcí."
+    },
+    "applicationStorage": {
+      "name": "Úložiště aplikací",
+      "description": "Ukládejte malé dokumenty JSON do účtu bota."
     }
   }
 }

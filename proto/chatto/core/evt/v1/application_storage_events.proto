@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package chatto.core.evt.v1;
+
+import "chatto/core/evt/v1/user_events.proto";
+
+option go_package = "github.com/chattocorp/chatto/cli/internal/pb/chatto/core/evt/v1;evtv1";
+
+// ApplicationDocumentChangedEvent is private durable application state.
+// Each bot owns one OCC aggregate covering every key and credential. Keys and
+// JSON are encrypted together with the owning account's PII key. The projection
+// keeps only keyed digests, sizes, and the latest event reference.
+// Updates and deletes retain encrypted history; account shredding destroys its
+// decryption keys. Retained bytes and write allowances are never refunded.
+message ApplicationDocumentChangedEvent {
+  string owner_user_id = 1;
+  string application_id = 2;
+  // A keyed digest of the namespace and key; never a plaintext key.
+  string key_digest = 3;
+  // Present for replacement; absent for deletion.
+  EncryptedUserString document = 4;
+  // UTF-8 key plus JSON bytes. Zero for a deletion.
+  uint64 live_bytes = 5;
+}

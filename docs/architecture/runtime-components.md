@@ -207,6 +207,8 @@ pools:
   [operation receipts](../../cli/internal/core/operator_operations.go):
   operator history import (FDR-053). They add no worker or runtime unit.
 
+- Application storage: [application_storage.go](../../cli/internal/core/application_storage.go), bot-scoped JSON document operations and quota decisions owned by core.
+
 ## Decisions
 
 [ADR-033](../adr/ADR-033-event-sourced-state-with-projections.md),

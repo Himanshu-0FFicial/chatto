@@ -39,7 +39,8 @@
       "call_voice": "Aramalarda mikrofonu kullanma",
       "call_camera": "Aramalarda kamerayı kullanma",
       "call_screenshare": "Yakalanan ses dahil ekran veya uygulama paylaşma",
-      "room_invite": "Üyesi olduğunuz odalara kişi davet edin veya sohbetlerinize kişi ekleyin."
+      "room_invite": "Üyesi olduğunuz odalara kişi davet edin veya sohbetlerinize kişi ekleyin.",
+      "storage_use": "Küçük JSON belgelerini bir bot hesabında saklayın."
     }
   }
 }

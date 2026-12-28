@@ -39,7 +39,8 @@
       "call_voice": "Usar el micrófono en las llamadas",
       "call_camera": "Usar la cámara en las llamadas",
       "call_screenshare": "Compartir una pantalla o aplicación, incluido el audio capturado",
-      "room_invite": "Invita a personas a las salas a las que perteneces o añádelas a tus conversaciones."
+      "room_invite": "Invita a personas a las salas a las que perteneces o añádelas a tus conversaciones.",
+      "storage_use": "Guardar documentos JSON pequeños en una cuenta de bot."
     }
   }
 }

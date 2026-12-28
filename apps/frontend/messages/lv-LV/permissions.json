@@ -39,7 +39,8 @@
       "call_voice": "Izmantot mikrofonu zvanos",
       "call_camera": "Izmantot kameru zvanos",
       "call_screenshare": "Kopīgot ekrānu vai lietotni, tostarp uztverto audio",
-      "room_invite": "Uzaiciniet cilvēkus uz telpām, kurās esat dalībnieks, vai pievienojiet viņus savām sarunām."
+      "room_invite": "Uzaiciniet cilvēkus uz telpām, kurās esat dalībnieks, vai pievienojiet viņus savām sarunām.",
+      "storage_use": "Glabājiet nelielus JSON dokumentus bota kontā."
     }
   }
 }

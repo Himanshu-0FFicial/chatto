@@ -11,6 +11,7 @@ import {
   finishInitialPublication
 } from './poll.ts';
 import { DatabaseMismatch, Store } from './store.ts';
+import { ServerStore } from './serverStore.ts';
 
 const serverUrl = process.env.POLL_BOT_URL;
 const apiKey = process.env.POLL_BOT_API_KEY;
@@ -32,15 +33,22 @@ async function run(store: Store) {
     process.exitCode = 1;
     return;
   }
+  if (!process.env.POLL_BOT_DB && !features.some((f) => f.id === 'applicationStorage')) {
+    throw new Error('Poll Bot requires application storage support or POLL_BOT_DB.');
+  }
   // Avoid paying for the same denied batch on every vote. A new click
   // proves that the voter can see the poll again.
   const denied = new Map<string, Set<string>>();
-  function forget(messageId: string) {
+  async function forget(messageId: string) {
     denied.delete(messageId);
     store.remove(messageId);
+    await store.flush();
   }
   server.onEvent(({ event }) => {
-    if (event.case === 'messageRetracted') return forget(event.value.messageEventId);
+    if (event.case === 'messageRetracted') {
+      void forget(event.value.messageEventId).catch(warn);
+      return;
+    }
     if (event.case !== 'messageUiChanged' || !event.value.presenceChanged) return;
     const { roomId, messageEventId: messageId } = event.value;
     if (!store.setup(messageId, roomId) && !store.read(messageId, roomId)) return;
@@ -49,12 +57,13 @@ async function run(store: Store) {
       .messageUI({ roomId, messageId })
       .getPublication()
       .then((current) => {
-        if (!current) forget(messageId);
+        if (!current) return forget(messageId);
       })
       .catch(warn);
   });
 
   async function sync(target: { roomId: string; messageId: string } | GenUIInteraction) {
+    await store.flush();
     const { messageId, roomId } = target;
     const handle = server.messageUI({ roomId, messageId });
     const publication = await handle.getPublication();
@@ -73,6 +82,7 @@ async function run(store: Store) {
       // Record the terminal decision before publication. A restart can finish it.
       if (setup.cancelled || (!saved && action === 'cancel-setup')) {
         store.cancel(messageId);
+        await store.flush();
         await server.service(MessageService).deleteMessage({ roomId, eventId: messageId });
         return forget(messageId);
       }
@@ -104,6 +114,7 @@ async function run(store: Store) {
             ...(publication.status === 'unavailable' ? [{ document: preparing }] : []),
             { userId: setup.creator, document: setupForm(count, error) }
           ];
+      await store.flush();
       const result = await handle.update(changes, {
         expectedRevision: publication.revision ?? null
       });
@@ -111,6 +122,7 @@ async function run(store: Store) {
       if (saved) {
         store.finish(messageId);
         store.setDirty(messageId, false);
+        await store.flush();
       }
       return;
     }
@@ -124,6 +136,7 @@ async function run(store: Store) {
     // Rebuild every audience if the previous publish was interrupted.
     const rebuild = saved.dirty || publication.status === 'unavailable';
     if (rebuild) store.setDirty(messageId, true);
+    await store.flush();
     const batch = (rebuild ? allViews(saved.poll) : changes).filter(
       (view) => !view.userId || !skipped.has(view.userId)
     );
@@ -153,12 +166,14 @@ async function run(store: Store) {
     await publish(batch);
     if (revision !== (publication.revision ?? null)) store.setDirty(messageId, false);
     else warn();
+    await store.flush();
   }
 
   for (const target of store.targets()) await sync(target).catch(warn);
   await server.run(
     {
       async onMessage(ctx) {
+        await store.flush();
         const { id, roomId, body } = ctx.message;
         const login = server.viewerUser?.login;
         if (!login || store.hasRequest(id)) return;
@@ -166,6 +181,7 @@ async function run(store: Store) {
           const result = await ctx.reply('', { ui: preparing });
           const messageId = result.ids[0]!;
           store.start(roomId, messageId, id, ctx.message.authorId);
+          await store.flush();
           await finishInitialPublication(
             result.publication,
             server.messageUI({ roomId, messageId }),
@@ -185,6 +201,7 @@ async function run(store: Store) {
         const messageId = result.ids[0]!;
         const dirty = result.publication?.status !== 'available';
         store.add(roomId, messageId, id, poll, dirty);
+        await store.flush();
         if (
           dirty &&
           (await finishInitialPublication(
@@ -194,6 +211,7 @@ async function run(store: Store) {
           ))
         )
           store.setDirty(messageId, false);
+        await store.flush();
       },
       async onInteraction({ interaction }) {
         await sync(interaction);
@@ -212,10 +230,10 @@ async function run(store: Store) {
 try {
   const { viewerId } = await server.ready();
   const url = new URL(serverUrl);
-  const store = new Store(
-    process.env.POLL_BOT_DB ?? 'polls.sqlite',
-    JSON.stringify([url.origin + url.pathname.replace(/\/+$/, ''), viewerId])
-  );
+  const identity = JSON.stringify([url.origin + url.pathname.replace(/\/+$/, ''), viewerId]);
+  const store = process.env.POLL_BOT_DB
+    ? new Store(process.env.POLL_BOT_DB, identity)
+    : await ServerStore.open(server.applicationStorage(), identity);
   try {
     await run(store);
   } finally {

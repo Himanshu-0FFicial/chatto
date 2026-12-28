@@ -43,6 +43,7 @@ describe('PERMISSION_DEFINITIONS', () => {
       'room.remove-member',
       'server.manage',
       'server.manage-neighbors',
+      'storage.use',
       'user.delete-any',
       'user.delete-self',
       'user.invite',

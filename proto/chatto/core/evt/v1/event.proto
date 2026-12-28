@@ -4,6 +4,7 @@ package chatto.core.evt.v1;
 
 import "google/protobuf/timestamp.proto";
 import "chatto/core/evt/v1/auth_events.proto";
+import "chatto/core/evt/v1/application_storage_events.proto";
 import "chatto/core/evt/v1/emoji_events.proto";
 import "chatto/core/evt/v1/setup_events.proto";
 import "chatto/core/evt/v1/import_events.proto";
@@ -292,6 +293,9 @@ message Event {
     CustomEmojiCreatedEvent custom_emoji_created = 960;
     CustomEmojiImageReplacedEvent custom_emoji_image_replaced = 961;
     CustomEmojiDeletedEvent custom_emoji_deleted = 962;
+
+    // Private application storage (970-979). Never delivered as realtime events.
+    ApplicationDocumentChangedEvent application_document_changed = 970;
 
     // ----- Reactions (1050-1059) — durable legacy-tag exception -----
     // Reaction events are stored on EVT today. They kept the legacy

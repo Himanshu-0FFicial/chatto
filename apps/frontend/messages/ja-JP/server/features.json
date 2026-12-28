@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "機能一覧",
       "description": "機能の成熟度を確認します。"
+    },
+    "applicationStorage": {
+      "name": "アプリケーションストレージ",
+      "description": "ボットアカウントに小さなJSONドキュメントを保存します。"
     }
   }
 }

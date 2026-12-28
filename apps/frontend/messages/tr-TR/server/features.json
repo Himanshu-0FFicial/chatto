@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Özellik kataloğu",
       "description": "Özelliklerin olgunluk düzeyini denetleyin."
+    },
+    "applicationStorage": {
+      "name": "Uygulama depolaması",
+      "description": "Küçük JSON belgelerini bir bot hesabında saklayın."
     }
   }
 }

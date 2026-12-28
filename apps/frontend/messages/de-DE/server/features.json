@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Funktionskatalog",
       "description": "Reifegrad der Funktionen prüfen."
+    },
+    "applicationStorage": {
+      "name": "Anwendungsspeicher",
+      "description": "Kleine JSON-Dokumente in einem Bot-Konto speichern."
     }
   }
 }

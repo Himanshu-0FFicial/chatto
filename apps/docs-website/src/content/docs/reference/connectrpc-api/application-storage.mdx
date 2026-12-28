@@ -1,0 +1,193 @@
+---
+title: ApplicationStorageService
+description: Conditional JSON document storage for bot applications.
+editUrl: false
+---
+
+{/* Generated from proto/chatto/{auth,discovery,api,admin,realtime}/v1/*.proto. Do not edit directly. */}
+
+Chatto exposes this service below `/api/connect`.
+
+
+
+Shared message and enum definitions are documented in [Shared Types And Enums](/reference/connectrpc-api/types/).
+
+
+
+<a id="chatto-api-v1-ApplicationStorageService"></a>
+
+## ApplicationStorageService
+
+ApplicationStorageService stores small JSON documents for a bot application.
+Calls require a bot API key and storage.use within the bot owner's authority.
+The authenticated bot is the application; owner_user_id must name that bot.
+Human sessions, OAuth applications, and incoming webhooks cannot access data.
+
+<a id="chatto-api-v1-ApplicationStorageService-GetDocument"></a>
+
+### GetDocument
+
+GetDocument returns NOT_FOUND for a missing key.
+
+```http
+POST /api/connect/chatto.api.v1.ApplicationStorageService/GetDocument
+```
+
+<a id="chatto-api-v1-GetDocumentRequest"></a>
+
+#### Input: GetDocumentRequest
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+| `key` | `string` | No field description provided. |
+
+
+<a id="chatto-api-v1-GetDocumentResponse"></a>
+
+#### Result: GetDocumentResponse
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `document` | [`ApplicationDocument`](/reference/connectrpc-api/types/#chatto-api-v1-ApplicationDocument) | No field description provided. |
+
+
+<a id="chatto-api-v1-ApplicationStorageService-PutDocument"></a>
+
+### PutDocument
+
+PutDocument creates when expected_revision is empty; otherwise it replaces
+exactly that revision. A conflict returns ABORTED. After an uncertain outcome,
+read the document and reconcile; never retry with a newer revision blindly.
+
+```http
+POST /api/connect/chatto.api.v1.ApplicationStorageService/PutDocument
+```
+
+<a id="chatto-api-v1-PutDocumentRequest"></a>
+
+#### Input: PutDocumentRequest
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+| `key` | `string` | No field description provided. |
+| `json` | `string` | No field description provided. |
+| `expected_revision` | `string` | Empty means create only. A nonempty value must match the current revision. |
+
+
+<a id="chatto-api-v1-PutDocumentResponse"></a>
+
+#### Result: PutDocumentResponse
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `document` | [`ApplicationDocument`](/reference/connectrpc-api/types/#chatto-api-v1-ApplicationDocument) | No field description provided. |
+
+
+<a id="chatto-api-v1-ApplicationStorageService-DeleteDocument"></a>
+
+### DeleteDocument
+
+DeleteDocument removes exactly the expected revision. An absent key succeeds.
+A recreated or changed document returns ABORTED, including on a retried delete.
+
+```http
+POST /api/connect/chatto.api.v1.ApplicationStorageService/DeleteDocument
+```
+
+<a id="chatto-api-v1-DeleteDocumentRequest"></a>
+
+#### Input: DeleteDocumentRequest
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+| `key` | `string` | No field description provided. |
+| `expected_revision` | `string` | Required. A delete never overwrites a concurrent change. |
+
+
+<a id="chatto-api-v1-DeleteDocumentResponse"></a>
+
+#### Result: DeleteDocumentResponse
+
+No message description provided.
+
+
+<a id="chatto-api-v1-ApplicationStorageService-ListDocuments"></a>
+
+### ListDocuments
+
+ListDocuments lists keys with a literal prefix, in bytewise key order.
+Pages are live reads, not snapshots; concurrent mutations can move rows.
+
+```http
+POST /api/connect/chatto.api.v1.ApplicationStorageService/ListDocuments
+```
+
+<a id="chatto-api-v1-ListDocumentsRequest"></a>
+
+#### Input: ListDocumentsRequest
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+| `prefix` | `string` | No field description provided. |
+| `page` | [`PageRequest`](/reference/connectrpc-api/types/#chatto-api-v1-PageRequest) | Default page size 20; maximum 100. |
+
+
+<a id="chatto-api-v1-ListDocumentsResponse"></a>
+
+#### Result: ListDocumentsResponse
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `documents` | repeated [`ApplicationDocument`](/reference/connectrpc-api/types/#chatto-api-v1-ApplicationDocument) | No field description provided. |
+| `page` | [`PageInfo`](/reference/connectrpc-api/types/#chatto-api-v1-PageInfo) | No field description provided. |
+
+
+<a id="chatto-api-v1-ApplicationStorageService-GetUsage"></a>
+
+### GetUsage
+
+GetUsage exposes counts and limits, never document contents. Bot managers
+can inspect a bot's usage even when its storage permission is disabled.
+
+```http
+POST /api/connect/chatto.api.v1.ApplicationStorageService/GetUsage
+```
+
+<a id="chatto-api-v1-GetUsageRequest"></a>
+
+#### Input: GetUsageRequest
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+
+
+<a id="chatto-api-v1-GetUsageResponse"></a>
+
+#### Result: GetUsageResponse
+
+No message description provided.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `usage` | [`ApplicationStorageUsage`](/reference/connectrpc-api/types/#chatto-api-v1-ApplicationStorageUsage) | No field description provided. |

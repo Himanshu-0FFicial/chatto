@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Funktsioonide kataloog",
       "description": "Funktsioonide valmiduse kontrollimine."
+    },
+    "applicationStorage": {
+      "name": "Rakenduste salvestusruum",
+      "description": "Salvestage väikesed JSON-dokumendid roboti kontole."
     }
   }
 }

@@ -170,6 +170,8 @@ tag also mount `/auth/test/*` and `/webhooks/test/*`.
   `webserver.trusted_proxies` controls client IP attribution and the realtime
   same-origin comparison, not public URLs.
 
+- `ApplicationStorageService`: [application_storage.go](../../cli/internal/connectapi/application_storage.go), authenticated bot document access and bot-manager usage metadata (FDR-076).
+
 ## Related
 
 - Source: [`connectapi/api.go`](../../cli/internal/connectapi/api.go),

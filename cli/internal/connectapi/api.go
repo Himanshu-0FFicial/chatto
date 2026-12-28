@@ -135,6 +135,7 @@ func (a *API) Handlers() []Handler {
 	// Connect JSON encodes bytes as base64. Assets enforces the decoded limit.
 	emojiReadLimit := uploadRequestMaxBytes(int64(base64.StdEncoding.EncodedLen(assets.MaxEmojiUploadBytes)))
 	emojiPath, emojiHandler := apiv1connect.NewCustomEmojiServiceHandler(&customEmojiService{api: a}, a.publicHandlerOptions(emojiReadLimit)...)
+	storagePath, storageHandler := apiv1connect.NewApplicationStorageServiceHandler(&applicationStorageService{api: a}, options...)
 	botPath, botHandler := apiv1connect.NewBotServiceHandler(&botService{api: a}, options...)
 	assetPath, assetHandler := apiv1connect.NewAssetServiceHandler(&assetService{api: a}, options...)
 	assetUploadPath, assetUploadHandler := apiv1connect.NewAssetUploadServiceHandler(&assetUploadService{api: a}, assetUploadOptions...)
@@ -185,6 +186,7 @@ func (a *API) Handlers() []Handler {
 		{ServicePath: accountPath, Handler: accountHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
 		{ServicePath: emojiPath, Handler: emojiHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
 		{ServicePath: botPath, Handler: botHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
+		{ServicePath: storagePath, Handler: storageHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
 		{ServicePath: effectivePermissionPath, Handler: effectivePermissionHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
 		{ServicePath: assetPath, Handler: assetHandler, AuthPolicy: AuthPolicyAuthenticatedUser},
 		{ServicePath: assetUploadPath, Handler: assetUploadHandler, AuthPolicy: AuthPolicyAuthenticatedUser},

@@ -564,6 +564,11 @@ export class Server extends ServerStateStore {
     });
   }
 
+  /** JSON document storage for the authenticated bot. */
+  applicationStorage() {
+    return this.#requests.applicationStorage();
+  }
+
   /** Observe or publish UI on the original message. Pass echoOfEventId for an echo. */
   messageUI(target: MessageUITarget): LiveMessageUIHandle {
     return this.#uiViews.handle(target);

@@ -88,5 +88,6 @@ func discoveryFeatures() []*discoveryv1.ServerFeature {
 		{Id: "messageErasure", ProductId: "messageErasure", ClientOnly: new(false), IntroducedVersion: "", Maturity: discoveryv1.FeatureMaturity_FEATURE_MATURITY_STABLE},
 		{Id: "featureCatalog", ProductId: "featureCatalog", ClientOnly: new(false), IntroducedVersion: "", Maturity: discoveryv1.FeatureMaturity_FEATURE_MATURITY_STABLE},
 		{Id: "genui", ProductId: "genui", ClientOnly: new(false), IntroducedVersion: "0.7.0-beta.0", Maturity: discoveryv1.FeatureMaturity_FEATURE_MATURITY_EXPERIMENTAL},
+		{Id: "applicationStorage", ProductId: "applicationStorage", ClientOnly: new(false), IntroducedVersion: "0.8.0-beta.0", Maturity: discoveryv1.FeatureMaturity_FEATURE_MATURITY_EXPERIMENTAL},
 	}
 }

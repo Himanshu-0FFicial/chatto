@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Funkciju katalogs",
       "description": "Pārbaudīt funkciju gatavību."
+    },
+    "applicationStorage": {
+      "name": "Lietotņu krātuve",
+      "description": "Glabājiet nelielus JSON dokumentus bota kontā."
     }
   }
 }

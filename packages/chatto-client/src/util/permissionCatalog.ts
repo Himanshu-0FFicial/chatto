@@ -54,6 +54,8 @@ export const PERMISSION_DEFINITIONS: Readonly<Record<string, PermissionDefinitio
     scopes: ['server']
   },
 
+  'storage.use': { category: 'server', scopes: ['server'] },
+
   // Room permissions
   'room.create': {
     category: 'room',

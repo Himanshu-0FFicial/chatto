@@ -20,12 +20,13 @@ import (
 // projections. Its registration slice is the single source used by runtime
 // lifecycle, readiness, and operator diagnostics.
 type coreProjections struct {
-	reports         events.ProjectionHandle[*ModerationProjection]
-	roomInvitations events.ProjectionHandle[*RoomInvitationProjection]
-	botWebhooks     events.ProjectionHandle[*botWebhookProjection]
-	registrations   []projectionRegistration
-	snapshotJobs    []projectionSnapshotJob
-	contentView     *ServerContentView
+	applicationStorage events.ProjectionHandle[*applicationStorageProjection]
+	reports            events.ProjectionHandle[*ModerationProjection]
+	roomInvitations    events.ProjectionHandle[*RoomInvitationProjection]
+	botWebhooks        events.ProjectionHandle[*botWebhookProjection]
+	registrations      []projectionRegistration
+	snapshotJobs       []projectionSnapshotJob
+	contentView        *ServerContentView
 
 	roomDirectory         events.ProjectionHandle[*RoomDirectoryProjection]
 	notificationDecisions events.ProjectionHandle[*NotificationSourceProjection]
@@ -259,6 +260,12 @@ func initializeCoreProjections(
 	if err != nil {
 		return nil, err
 	}
+	applicationStorage := newApplicationStorageProjection()
+	projections.applicationStorage, err = registerProjection(registrar, evt, evtstream.NewProjectionHandle, applicationStorage, "application_storage", "Application Storage", applicationStorage.estimate, coldReplayOnly)
+	if err != nil {
+		return nil, err
+	}
+
 	invitations := NewInvitationProjection()
 	projections.invitations, err = registerProjection(
 		registrar, evt, evtstream.NewProjectionHandle,

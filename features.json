@@ -216,7 +216,7 @@
     {
       "id": "compatibility",
       "fdr": "FDR-031",
-      "name": "Client–Server Compatibility Discovery",
+      "name": "Client\u2013Server Compatibility Discovery",
       "category": "Integrations",
       "maturity": "experimental"
     },
@@ -513,6 +513,14 @@
       "category": "Messaging",
       "maturity": "experimental",
       "introducedVersion": "0.7.0-beta.0"
+    },
+    {
+      "id": "applicationStorage",
+      "fdr": "FDR-076",
+      "name": "Application Storage",
+      "category": "Integrations",
+      "maturity": "experimental",
+      "introducedVersion": "0.8.0-beta.0"
     }
   ],
   "discovery": [

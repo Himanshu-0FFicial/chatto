@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Funksjonskatalog",
       "description": "Se hvor modne funksjonene er."
+    },
+    "applicationStorage": {
+      "name": "Programlagring",
+      "description": "Lagre små JSON-dokumenter i en botkonto."
     }
   }
 }

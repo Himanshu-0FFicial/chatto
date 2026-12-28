@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Katalogo de funkcioj",
       "description": "Kontroli maturecon de funkcioj."
+    },
+    "applicationStorage": {
+      "name": "Aplikaĵa konservejo",
+      "description": "Konservu malgrandajn JSON-dokumentojn en robota konto."
     }
   }
 }

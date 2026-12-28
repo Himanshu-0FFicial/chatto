@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Katalog funkcji",
       "description": "Sprawdź dojrzałość funkcji."
+    },
+    "applicationStorage": {
+      "name": "Dane aplikacji",
+      "description": "Przechowuj małe dokumenty JSON na koncie bota."
     }
   }
 }
