@@ -822,7 +822,8 @@ func isKnownNonRealtimeEVTSubject(subject string) bool {
 		return false
 	}
 	switch parts[1] {
-	case evtstream.AggregateAuthorization,
+	case evtstream.AggregateApplicationStorage,
+		evtstream.AggregateAuthorization,
 		evtstream.AggregateAuth,
 		evtstream.AggregateInvitation,
 		evtstream.AggregateOAuthClient:

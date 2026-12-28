@@ -7,6 +7,13 @@ export class DatabaseMismatch extends Error {
   }
 }
 
+export type PollSnapshot = {
+  message: string;
+  poll?: { room: string; request: string; state: string; dirty: number };
+  setup?: { room: string; request: string; creator: string; options: number; cancelled: number };
+  handled: string[];
+};
+
 export class Store {
   private db: DatabaseSync;
 
@@ -30,6 +37,80 @@ export class Store {
     if (this.db.prepare('SELECT owner FROM identity').get()?.owner !== owner) {
       this.db.close();
       throw new DatabaseMismatch();
+    }
+  }
+
+  // Disk-backed stores commit synchronously; server-backed stores override this.
+  async flush(): Promise<void> {}
+
+  snapshots(): Map<string, PollSnapshot> {
+    const result = new Map<string, PollSnapshot>();
+    for (const { messageId } of this.targets()) {
+      const poll = this.db
+        .prepare('SELECT room,request,state,dirty FROM polls WHERE message=?')
+        .get(messageId);
+      const setup = this.db
+        .prepare('SELECT room,request,creator,options,cancelled FROM setups WHERE message=?')
+        .get(messageId);
+      const handled = this.db
+        .prepare('SELECT id FROM handled WHERE message=? ORDER BY id')
+        .all(messageId)
+        .map((row) => String(row.id));
+      result.set(messageId, {
+        message: messageId,
+        ...(poll
+          ? {
+              poll: {
+                room: String(poll.room),
+                request: String(poll.request),
+                state: String(poll.state),
+                dirty: Number(poll.dirty)
+              }
+            }
+          : {}),
+        ...(setup
+          ? {
+              setup: {
+                room: String(setup.room),
+                request: String(setup.request),
+                creator: String(setup.creator),
+                options: Number(setup.options),
+                cancelled: Number(setup.cancelled)
+              }
+            }
+          : {}),
+        handled
+      });
+    }
+    return result;
+  }
+
+  restore(snapshot: PollSnapshot) {
+    if (
+      typeof snapshot.message !== 'string' ||
+      !Array.isArray(snapshot.handled) ||
+      (!snapshot.poll && !snapshot.setup)
+    )
+      throw new Error('Invalid poll snapshot');
+    const { message, poll, setup } = snapshot;
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      if (poll) {
+        JSON.parse(poll.state);
+        this.db
+          .prepare('INSERT INTO polls VALUES (?,?,?,?,?)')
+          .run(message, poll.room, poll.request, poll.state, poll.dirty);
+      }
+      if (setup)
+        this.db
+          .prepare('INSERT INTO setups VALUES (?,?,?,?,?,?)')
+          .run(message, setup.room, setup.request, setup.creator, setup.options, setup.cancelled);
+      for (const id of snapshot.handled)
+        this.db.prepare('INSERT INTO handled VALUES (?,?)').run(id, message);
+      this.db.exec('COMMIT');
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
     }
   }
 

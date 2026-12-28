@@ -265,3 +265,22 @@ receives these requests and replies through the Chatto API.
 See the [Bot Webhook Reference](/reference/bot-webhooks/) for payloads,
 signature verification, delivery retries, and reply handling. Your receiving tool
 gets message content; check its data policy before you connect it.
+
+## Store application documents
+
+Grant `storage.use` to the bot at server scope. Its current human owner must also hold the permission. The permission has no default grant. Use `ServerDiscoveryService.ListFeatures` to check for `applicationStorage` support.
+
+Use `api.applicationStorage()` or `server.applicationStorage()` from `@chatto/client`. A put with an empty revision creates a document. Use the returned revision for its next replacement or deletion. A conflict means that you must read the current document and reconcile your application state. Do not retry against a newer revision blindly. After a timeout, read before deciding whether to retry.
+
+```ts
+const documents = api.applicationStorage();
+await documents.put('polls/lunch', JSON.stringify({ votes: {} }), '');
+const current = await documents.get('polls/lunch');
+await documents.delete(current.key, current.revision);
+```
+
+Document operations require a bot API key. Bot owners and bot managers can issue these keys, so they can act with the bot's authority. A human bot manager can call `ApplicationStorageService.GetUsage` with the bot's account ID to read counts and limits, without reading keys or values. Use the existing bot permission controls or deactivate the bot to disable storage access.
+
+Each value is limited to 16 KiB. All keys of a bot share 128 live documents, 1 MiB of live data, a daily write allowance and lifetime history allowances. Deletion frees live quota but does not refund history. At a lifetime limit, further puts fail. The initial limits are fixed server policy. See [Application Storage](/reference/connectrpc-api/application-storage/) for usage fields and request contracts.
+
+Updates and deletes retain encrypted history. Erasing the bot account removes access to every version and destroys its keys under the account-erasure policy. Server encryption is not end-to-end encryption. Operators with the required keys can read stored content.

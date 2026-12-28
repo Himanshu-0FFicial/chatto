@@ -39,7 +39,8 @@
       "call_voice": "Mikrofoni kasutamine kõnedes",
       "call_camera": "Kaamera kasutamine kõnedes",
       "call_screenshare": "Ekraani või rakenduse jagamine koos salvestatud heliga",
-      "room_invite": "Kutsu inimesi tubadesse, millega oled liitunud, või lisa neid oma vestlustesse."
+      "room_invite": "Kutsu inimesi tubadesse, millega oled liitunud, või lisa neid oma vestlustesse.",
+      "storage_use": "Salvestage väikesed JSON-dokumendid roboti kontole."
     }
   }
 }

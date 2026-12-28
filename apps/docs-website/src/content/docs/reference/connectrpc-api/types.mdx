@@ -1175,6 +1175,44 @@ One email address that the authenticated user has proved they control.
 | `verified_at` | `google.protobuf.Timestamp` | Time at which the address was verified. |
 | `primary` | `bool` | Whether account-directed email is sent to this address. |
 
+<a id="chatto-api-v1-ApplicationDocument"></a>
+
+### ApplicationDocument
+
+ApplicationDocument is an application-defined UTF-8 JSON value, not E2EE.
+Operators with access to server encryption keys can decrypt stored data.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `owner_user_id` | `string` | No field description provided. |
+| `application_id` | `string` | Stable authenticated bot account ID, independent of API key replacement. |
+| `key` | `string` | A case-sensitive UTF-8 key, 1 to 128 bytes, without control characters. |
+| `json` | `string` | A complete JSON value, at most 16 KiB. The server preserves its bytes. |
+| `revision` | `string` | Opaque revision for conditional replacement and deletion. |
+| `updated_at` | `google.protobuf.Timestamp` | No field description provided. |
+
+<a id="chatto-api-v1-ApplicationStorageUsage"></a>
+
+### ApplicationStorageUsage
+
+Usage accounts for all keys and API keys of one bot together.
+Deletion frees live quota but never refunds retained-history allowances.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `document_count` | `uint64` | No field description provided. |
+| `live_bytes` | `uint64` | No field description provided. |
+| `retained_bytes` | `uint64` | No field description provided. |
+| `write_count` | `uint64` | No field description provided. |
+| `daily_write_bytes` | `uint64` | No field description provided. |
+| `max_documents` | `uint64` | No field description provided. |
+| `max_live_bytes` | `uint64` | No field description provided. |
+| `max_retained_bytes` | `uint64` | No field description provided. |
+| `max_writes` | `uint64` | No field description provided. |
+| `max_daily_write_bytes` | `uint64` | No field description provided. |
+| `max_document_bytes` | `uint64` | No field description provided. |
+| `max_key_bytes` | `uint64` | No field description provided. |
+
 <a id="chatto-api-v1-AssetUpload"></a>
 
 ### AssetUpload

@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package chatto.api.v1;
+
+import "chatto/api/v1/pagination.proto";
+import "google/protobuf/timestamp.proto";
+
+// ApplicationStorageService stores small JSON documents for a bot application.
+// Calls require a bot API key and storage.use within the bot owner's authority.
+// The authenticated bot is the application; owner_user_id must name that bot.
+// Human sessions, OAuth applications, and incoming webhooks cannot access data.
+service ApplicationStorageService {
+  // GetDocument returns NOT_FOUND for a missing key.
+  rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse);
+  // PutDocument creates when expected_revision is empty; otherwise it replaces
+  // exactly that revision. A conflict returns ABORTED. After an uncertain outcome,
+  // read the document and reconcile; never retry with a newer revision blindly.
+  rpc PutDocument(PutDocumentRequest) returns (PutDocumentResponse);
+  // DeleteDocument removes exactly the expected revision. An absent key succeeds.
+  // A recreated or changed document returns ABORTED, including on a retried delete.
+  rpc DeleteDocument(DeleteDocumentRequest) returns (DeleteDocumentResponse);
+  // ListDocuments lists keys with a literal prefix, in bytewise key order.
+  // Pages are live reads, not snapshots; concurrent mutations can move rows.
+  rpc ListDocuments(ListDocumentsRequest) returns (ListDocumentsResponse);
+  // GetUsage exposes counts and limits, never document contents. Bot managers
+  // can inspect a bot's usage even when its storage permission is disabled.
+  rpc GetUsage(GetUsageRequest) returns (GetUsageResponse);
+}
+
+// ApplicationDocument is an application-defined UTF-8 JSON value, not E2EE.
+// Operators with access to server encryption keys can decrypt stored data.
+message ApplicationDocument {
+  string owner_user_id = 1;
+  // Stable authenticated bot account ID, independent of API key replacement.
+  string application_id = 2;
+  // A case-sensitive UTF-8 key, 1 to 128 bytes, without control characters.
+  string key = 3;
+  // A complete JSON value, at most 16 KiB. The server preserves its bytes.
+  string json = 4;
+  // Opaque revision for conditional replacement and deletion.
+  string revision = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message GetDocumentRequest {
+  string owner_user_id = 1;
+  string key = 2;
+}
+message GetDocumentResponse {
+  ApplicationDocument document = 1;
+}
+message PutDocumentRequest {
+  string owner_user_id = 1;
+  string key = 2;
+  string json = 3;
+  // Empty means create only. A nonempty value must match the current revision.
+  string expected_revision = 4;
+}
+message PutDocumentResponse {
+  ApplicationDocument document = 1;
+}
+message DeleteDocumentRequest {
+  string owner_user_id = 1;
+  string key = 2;
+  // Required. A delete never overwrites a concurrent change.
+  string expected_revision = 3;
+}
+message DeleteDocumentResponse {}
+message ListDocumentsRequest {
+  string owner_user_id = 1;
+  string prefix = 2;
+  // Default page size 20; maximum 100.
+  PageRequest page = 3;
+}
+message ListDocumentsResponse {
+  repeated ApplicationDocument documents = 1;
+  PageInfo page = 2;
+}
+message GetUsageRequest {
+  string owner_user_id = 1;
+}
+// Usage accounts for all keys and API keys of one bot together.
+// Deletion frees live quota but never refunds retained-history allowances.
+message ApplicationStorageUsage {
+  uint64 document_count = 1;
+  uint64 live_bytes = 2;
+  uint64 retained_bytes = 3;
+  uint64 write_count = 4;
+  uint64 daily_write_bytes = 5;
+  uint64 max_documents = 6;
+  uint64 max_live_bytes = 7;
+  uint64 max_retained_bytes = 8;
+  uint64 max_writes = 9;
+  uint64 max_daily_write_bytes = 10;
+  uint64 max_document_bytes = 11;
+  uint64 max_key_bytes = 12;
+}
+message GetUsageResponse {
+  ApplicationStorageUsage usage = 1;
+}

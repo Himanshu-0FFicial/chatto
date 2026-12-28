@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "Catálogo de funcionalidades",
       "description": "Consultar a maturidade das funcionalidades."
+    },
+    "applicationStorage": {
+      "name": "Armazenamento de aplicações",
+      "description": "Guardar pequenos documentos JSON numa conta de bot."
     }
   }
 }

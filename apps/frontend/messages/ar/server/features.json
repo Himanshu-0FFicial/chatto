@@ -323,6 +323,10 @@
     "featureCatalog": {
       "name": "دليل الميزات",
       "description": "معرفة مدى نضج الميزات."
+    },
+    "applicationStorage": {
+      "name": "تخزين التطبيقات",
+      "description": "احفظ مستندات JSON صغيرة في حساب بوت."
     }
   }
 }

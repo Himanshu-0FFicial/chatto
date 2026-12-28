@@ -146,6 +146,12 @@ const categories = [
           'Room lifecycle, timeline, read-state, membership, direct-message, typing indicator, and moderation RPCs.'
       },
       {
+        name: 'ApplicationStorageService',
+        slug: 'application-storage',
+        title: 'Application Storage',
+        description: 'Conditional JSON document storage for bot applications.'
+      },
+      {
         name: 'RoomInvitationService',
         slug: 'room-invitations',
         title: 'Room Invitations',

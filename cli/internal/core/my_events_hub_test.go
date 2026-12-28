@@ -1468,3 +1468,15 @@ func TestMyEventsHubDeliversAccountDeletionAfterReplicaTombstones(t *testing.T) 
 		return event.GetUserAccountDeleted().GetUserId() == author.Id
 	})
 }
+
+func TestMyEventsHubPrefiltersApplicationDocumentsBeforeDecode(t *testing.T) {
+	core := &ChattoCore{logger: testCoreLogger()}
+	hub := NewMyEventsModel(core).hub
+	msg := &nats.Msg{Subject: "live." + evtstream.ApplicationStorageSubject("bot"), Data: []byte("private payload must not be decoded")}
+	if hub.handleLiveEVT(context.Background(), msg) {
+		t.Fatal("private application storage must not force client reconnects")
+	}
+	if hub.decoded.Load() != 0 || hub.prefiltered.Load() != 1 {
+		t.Fatal("private application storage must be filtered before decoding")
+	}
+}

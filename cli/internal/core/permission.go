@@ -47,6 +47,10 @@ const (
 	// PermServerManageNeighbors allows maintaining the public Neighbor directory.
 	PermServerManageNeighbors Permission = "server.manage-neighbors"
 
+	// PermStorageUse permits application document storage. It has no default
+	// grant, and bots also need their current human owner to hold it.
+	PermStorageUse Permission = "storage.use"
+
 	// ===== Room Permissions =====
 
 	// PermRoomCreate allows creating new rooms.
@@ -225,6 +229,8 @@ var allPermissions = []PermissionMetadata{
 	// Server
 	{Permission: PermServerManage, Category: CategoryServer, Scopes: []PermissionScope{ScopeServer}, Includes: []Permission{PermServerManageNeighbors}},
 	{Permission: PermServerManageNeighbors, Category: CategoryServer, Scopes: []PermissionScope{ScopeServer}},
+
+	{Permission: PermStorageUse, Category: CategoryServer, Scopes: []PermissionScope{ScopeServer}},
 
 	// Room
 	{Permission: PermRoomCreate, Category: CategoryRoom, Scopes: []PermissionScope{ScopeServer, ScopeGroup}},

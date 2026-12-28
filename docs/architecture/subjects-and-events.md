@@ -47,6 +47,7 @@ type has an `evt.{aggregateType}.>` filter.
 - `user`: `{userId}`.
 - `rbac`: `server`, `dm`, or a room or group ID.
 - `reports`: one aggregate per canonical message in the [private message inbox](../../cli/internal/core/message_reports.go). The audit view hides the message ID in the subject. Private submissions reference body events. They contain no message text or file bytes.
+- `application_storage`: owning bot account ID; [private document changes](../../cli/internal/core/application_storage.go) share one OCC lane (ADR-142).
 - `auth`: singleton `server`.
 - `authorization`: singleton `server`; retired, historical replay only.
 - `invitation`: `{invitationId}`.

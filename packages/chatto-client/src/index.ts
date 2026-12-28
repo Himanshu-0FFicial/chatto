@@ -86,3 +86,5 @@ export {
   type PostMessageResult
 } from './messaging/messageUI.js';
 export type { LiveMessageUIHandle } from './server/messageUIViews.js';
+
+export { ApplicationStorage } from './api/applicationStorage.js';

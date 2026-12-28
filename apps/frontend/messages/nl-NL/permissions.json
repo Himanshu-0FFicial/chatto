@@ -39,7 +39,8 @@
       "call_voice": "De microfoon gebruiken in oproepen",
       "call_camera": "De camera gebruiken in oproepen",
       "call_screenshare": "Een scherm of toepassing delen, inclusief opgenomen audio",
-      "room_invite": "Nodig mensen uit voor je kamers of voeg ze toe aan je gesprekken."
+      "room_invite": "Nodig mensen uit voor je kamers of voeg ze toe aan je gesprekken.",
+      "storage_use": "Kleine JSON-documenten opslaan in een botaccount."
     }
   }
 }

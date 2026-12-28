@@ -39,7 +39,8 @@
       "call_voice": "Använda mikrofonen i samtal",
       "call_camera": "Använda kameran i samtal",
       "call_screenshare": "Dela en skärm eller ett program, inklusive inspelat ljud",
-      "room_invite": "Bjud in personer till rum du är med i eller lägg till dem i dina konversationer."
+      "room_invite": "Bjud in personer till rum du är med i eller lägg till dem i dina konversationer.",
+      "storage_use": "Lagra små JSON-dokument i ett botkonto."
     }
   }
 }

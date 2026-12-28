@@ -54,6 +54,10 @@ const PERMISSION_TEXT: Record<string, PermissionText> = {
     description: () => m('permissions.descriptions.server_manage_neighbors'),
     help: () => m('rbac.permission_help.server_manage_neighbors')
   },
+  'storage.use': {
+    description: () => m('permissions.descriptions.storage_use'),
+    help: () => m('permissions.descriptions.storage_use')
+  },
   'room.create': {
     description: () => m('permissions.descriptions.room_create'),
     help: () => m('rbac.permission_help.room_create')

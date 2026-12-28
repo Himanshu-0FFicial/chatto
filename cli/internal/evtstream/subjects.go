@@ -23,19 +23,20 @@ const (
 
 // Aggregate type segments. Stable identifiers; once written, never renamed.
 const (
-	AggregateReports       = "reports"
-	AggregateSetup         = "setup"
-	AggregateRoom          = "room"
-	AggregateConfig        = "config"
-	AggregateGroup         = "group"
-	AggregateLayout        = "layout"
-	AggregateUser          = "user"
-	AggregateAsset         = "asset"
-	AggregateRBAC          = "rbac"
-	AggregateAuthorization = "authorization"
-	AggregateAuth          = "auth"
-	AggregateInvitation    = "invitation"
-	AggregateOAuthClient   = "oauth_client"
+	AggregateApplicationStorage = "application_storage"
+	AggregateReports            = "reports"
+	AggregateSetup              = "setup"
+	AggregateRoom               = "room"
+	AggregateConfig             = "config"
+	AggregateGroup              = "group"
+	AggregateLayout             = "layout"
+	AggregateUser               = "user"
+	AggregateAsset              = "asset"
+	AggregateRBAC               = "rbac"
+	AggregateAuthorization      = "authorization"
+	AggregateAuth               = "auth"
+	AggregateInvitation         = "invitation"
+	AggregateOAuthClient        = "oauth_client"
 )
 
 // ConfigSingletonID is the sentinel aggregate ID for server-wide config
@@ -268,6 +269,8 @@ func EventTypeOf(e *evtv1.Event) string {
 		return ""
 	}
 	switch e.GetEvent().(type) {
+	case *evtv1.Event_ApplicationDocumentChanged:
+		return EventApplicationDocumentChanged
 	case *evtv1.Event_ServerSetupOffered:
 		return EventServerSetupOffered
 	case *evtv1.Event_ServerInitialized:
@@ -871,3 +874,11 @@ func ReportAggregate(messageID string) Aggregate {
 
 // ReportSubjectFilter covers every message in the private inbox.
 func ReportSubjectFilter() string { return SubjectRoot + AggregateReports + ".>" }
+
+// Application storage serializes every key of one owning bot in a single lane.
+const EventApplicationDocumentChanged = "application_document_changed"
+
+func ApplicationStorageSubject(owner string) string {
+	return SubjectRoot + AggregateApplicationStorage + "." + owner + "." + EventApplicationDocumentChanged
+}
+func ApplicationStorageFilter() string { return SubjectRoot + AggregateApplicationStorage + ".>" }

@@ -7,6 +7,9 @@
  * Retain a `prepareMessage` operation for explicit retries of one message.
  */
 
+import { ApplicationStorage } from '../api/applicationStorage.js';
+import { ApplicationStorageService } from '@chatto/api-types/api/v1/application_storage_connect';
+
 import {
   encodeDocument,
   publication,
@@ -167,6 +170,8 @@ export class MessagingRequests {
   readonly #assetService: Client<typeof AssetService>;
   readonly #assets?: AssetAccess;
   readonly #messages: Client<typeof MessageService>;
+  #applicationStorage: ApplicationStorage | undefined;
+  readonly #storageSource: ServiceSource;
   readonly #rooms: Client<typeof RoomService>;
   readonly #threads: Client<typeof ThreadService>;
   readonly #viewerId: (options: RequestOptions) => Promise<string>;
@@ -183,6 +188,7 @@ export class MessagingRequests {
     assets?: AssetAccess,
     dataGeneration?: () => number
   ) {
+    this.#storageSource = source;
     this.#assetService = source.service(AssetService);
     this.#assets = assets;
     this.#messages = source.service(MessageService);
@@ -190,6 +196,14 @@ export class MessagingRequests {
     this.#threads = source.service(ThreadService);
     this.#viewerId = viewerId;
     this.#dataGeneration = dataGeneration;
+  }
+
+  /** JSON document storage for the authenticated bot, independent of its API key. */
+  applicationStorage(): ApplicationStorage {
+    return (this.#applicationStorage ??= new ApplicationStorage(
+      this.#storageSource.service(ApplicationStorageService),
+      this.#viewerId
+    ));
   }
 
   /** Stateless publication and submission helpers for a single message. */
