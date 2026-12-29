@@ -18,7 +18,7 @@ The existing gallery remains unchanged. The comparison study used local, untrack
 
 These are design-review priorities, not security severity ratings. No global shared-system defect was established by the sampled comparisons.
 
-The authenticated account has read access to the upstream repository. GitHub rejected upstream `CreateIssue` requests. The linked follow-up descriptions are ready for publication by an account with permission.
+The authenticated account has read access to the upstream repository. GitHub rejected upstream `CreateIssue` and `CreatePullRequest` requests. The linked follow-up descriptions are ready for upstream maintainers; no fork issues were opened.
 
 ## Evidence
 
@@ -91,4 +91,4 @@ Checks:
 - `git diff --check`: passed.
 - No full-repository build, typecheck, lint, unit-test, Go-test or vet suite was run. This review changes documentation and evidence only, and the requester limited local CPU usage.
 
-The implementation issues should add focused regression coverage when they change behaviour. This review adds no product behaviour to unit-test. The draft PR requests human assessment of the findings and study before implementation.
+The implementation issues should add focused regression coverage when they change behaviour. This review adds no product behaviour to unit-test. The review is ready for a draft PR and requires human assessment of the findings and study before implementation.
