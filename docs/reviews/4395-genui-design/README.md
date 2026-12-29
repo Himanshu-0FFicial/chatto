@@ -10,13 +10,15 @@ The existing gallery remains unchanged. The comparison study used local, untrack
 
 ## Findings, ranked by impact
 
-| Rank | Impact | Finding                                                                                                                                                    | Owner          | Smallest useful change                                                                                                                                   |
-| ---- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Medium | The latest release result loses its identity. Rollout omits the service; completion omits both service and version.                                        | Bot example    | Keep compact service/version metadata in replacement views. Follow-up: retain release identity.                                                          |
-| 2    | Medium | Completed progress competes with the approval decision. The full blue bar is 8 px above two filled actions; the actions wrap into separate rows at 390 px. | Bot example    | Use a section, compact completed status and a clear action hierarchy. Keep live progress while rollout runs. Follow-up: balance the example composition. |
-| 3    | Low    | An Arabic action label makes an English recipient sentence resolve to RTL. Publisher content determines the enclosing sentence direction.                  | GenUI renderer | Use locale direction and isolate interpolated action/author names. Preserve plain text and accessible descriptions. Follow-up: isolate notice labels.    |
+| Rank | Impact | Finding                                                                                                                                                    | Owner          | Smallest useful change                                                                                                                                                         |
+| ---- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Medium | The latest release result loses its identity. Rollout omits the service; completion omits both service and version.                                        | Bot example    | Keep compact service/version metadata in replacement views. [Prepared follow-up](follow-ups/retain-release-context.md).                                                        |
+| 2    | Medium | Completed progress competes with the approval decision. The full blue bar is 8 px above two filled actions; the actions wrap into separate rows at 390 px. | Bot example    | Use a section, compact completed status and a clear action hierarchy. Keep live progress while rollout runs. [Prepared follow-up](follow-ups/balance-release-composition.md).  |
+| 3    | Low    | An Arabic action label makes an English recipient sentence resolve to RTL. Publisher content determines the enclosing sentence direction.                  | GenUI renderer | Use locale direction and isolate interpolated action/author names. Preserve plain text and accessible descriptions. [Prepared follow-up](follow-ups/isolate-notice-labels.md). |
 
 These are design-review priorities, not security severity ratings. No global shared-system defect was established by the sampled comparisons.
+
+The authenticated account has read access to the upstream repository. GitHub rejected upstream `CreateIssue` requests. The linked follow-up descriptions are ready for publication by an account with permission.
 
 ## Evidence
 
